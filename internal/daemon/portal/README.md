@@ -16,7 +16,7 @@ internal/daemon/portal/
         ├── mod/            Runtime modules
         │   ├── access/     Actor/service/Web/resource schemas and Rpc/Web authorization
         │   ├── entry/      HTTP/HTTPS listeners and portal-rule dispatch
-        │   ├── epmgr/      Rpc/Web endpoint subscriptions and round-robin selection
+        │   ├── epmgr/      Rpc/Web endpoint subscriptions, selection, and Rpc isolation
         │   ├── site/       Portal site management and RpcGW/WebGW creation
         │   └── vault/      TLS certificate loading, watching, and matching
         └── util/           Portal utilities such as gateway forwarding
@@ -34,6 +34,8 @@ Portal has four primary responsibilities:
 
 3. Endpoint discovery
    `epmgr` subscribes to Rpc/Web endpoint keys, manages watcher reference counts, and provides `NextRpcEndpoint` and `NextWebEndpoint` to gateways.
+
+   Rpc selection also returns an `Attempt`, which RpcGW and auth/permission forwarding complete after a transport failure or response-body completion. Dial failures immediately isolate that registration; other network failures require three consecutive failures. Business errors, cancellation, and overall Rpc deadlines do not count as endpoint failures. Isolation skips the endpoint without deleting its Hub registration. Cooldowns start at 5 seconds and double up to 30 seconds after failed probes; only one new request may probe an endpoint at a time. The current request is never replayed against another endpoint. Replaced/removed registrations and older circuit states ignore late results. Web endpoint selection remains round-robin.
 
 4. Authentication, permission, and certificates
    `access` reads and watches `schema:actor:*`, `schema:service:*`, `schema:web:*`, and `schema:resource:*` state. Before forwarding, RpcGW asks `access` to perform authentication and permission admission, which may invoke backend auth services, actor permission services, and resource check services. `vault` reads and watches certificates from Watch for HTTPS SNI matching.
@@ -54,7 +56,7 @@ External callers should assemble only `src/server/app` and `src/server/flag`; th
 
 Preserve these ownership and dependency boundaries when modifying Portal:
 
-- `epmgr` is the single owner of Rpc/Web endpoint subscriptions, watcher reference counts, and round-robin selection. Sites and access logic obtain endpoints through it.
+- `epmgr` is the single owner of Rpc/Web endpoint subscriptions, watcher reference counts, endpoint selection, and Rpc isolation state. Sites and access logic obtain endpoints through it and report Rpc transport results; they must not maintain separate isolation state.
 - `access` owns actor/service/Web/resource schemas and Rpc/Web admission state. Gateways must not maintain a second authentication or permission schema cache.
 - `entry` owns listener entries and rule dispatch only; `site` owns RpcGW/WebGW instances only; `vault` owns certificate loading and matching only.
 - RpcGW and WebGW must continue propagating the active trace, initiator, actor, deadline, and remaining timeout. Do not replace the request context with a new background context.
@@ -63,6 +65,8 @@ Preserve these ownership and dependency boundaries when modifying Portal:
 ## Inproc Mode
 
 Portal can run in process as part of a standalone runtime. It still reads and watches portal rules, portal sites, certificates, schemas, and endpoint registrations from Hub Watch, but its Hub Watch client uses an in-process connection instead of external TCP.
+
+The `heartbeat` module registers Portal with Hub at startup and unregisters it at shutdown. Inproc registrations follow the shared process lifecycle; network deployments renew their leases through heartbeat. Application unregister events update Portal's endpoint caches through Watch.
 
 In inproc and standalone modes:
 
