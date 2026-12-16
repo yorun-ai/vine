@@ -1,6 +1,7 @@
 package gwutil
 
 import (
+	"bytes"
 	"context"
 	"io"
 	"net/http"
@@ -208,6 +209,61 @@ func TestForwardRequest(t *testing.T) {
 			t.Fatalf("unexpected response body: %s", body)
 		}
 	})
+}
+
+func TestForwardRequestPreservesReplayableBody(t *testing.T) {
+	var forwarded *http.Request
+	prevDo := do
+	do = func(req *http.Request) (*http.Response, error) {
+		forwarded = req
+		return &http.Response{
+			StatusCode: http.StatusOK,
+			Body:       io.NopCloser(strings.NewReader("ok")),
+		}, nil
+	}
+	defer func() {
+		do = prevDo
+	}()
+
+	const body = "request"
+	request, err := http.NewRequestWithContext(t.Context(), http.MethodPost, "http://demo.local/demo.Service/Get", bytes.NewReader([]byte(body)))
+	if err != nil {
+		t.Fatalf("http.NewRequestWithContext() error = %v", err)
+	}
+	response, err := ForwardRequest(request, "http://127.0.0.1:23001")
+	if err != nil {
+		t.Fatalf("ForwardRequest() error = %v", err)
+	}
+	defer response.Body.Close()
+
+	if forwarded == nil {
+		t.Fatal("expected forwarded request")
+	}
+	if forwarded.ContentLength != int64(len(body)) {
+		t.Fatalf("forwarded ContentLength = %d, want %d", forwarded.ContentLength, len(body))
+	}
+	sentBody, err := io.ReadAll(forwarded.Body)
+	if err != nil {
+		t.Fatalf("ReadAll(forwarded body) error = %v", err)
+	}
+	if string(sentBody) != body {
+		t.Fatalf("forwarded body = %q, want %q", sentBody, body)
+	}
+	if forwarded.GetBody == nil {
+		t.Fatal("expected replayable forwarded body")
+	}
+	replay, err := forwarded.GetBody()
+	if err != nil {
+		t.Fatalf("GetBody() error = %v", err)
+	}
+	defer replay.Close()
+	replayedBody, err := io.ReadAll(replay)
+	if err != nil {
+		t.Fatalf("ReadAll(replayed body) error = %v", err)
+	}
+	if string(replayedBody) != body {
+		t.Fatalf("replayed body = %q, want %q", replayedBody, body)
+	}
 }
 
 func TestForwardRequestContextTimeout(t *testing.T) {

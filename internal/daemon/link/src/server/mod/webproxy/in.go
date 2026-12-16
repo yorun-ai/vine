@@ -107,6 +107,12 @@ func (p *WebProxy) forwardInbound(w http.ResponseWriter, r *http.Request, target
 		return
 	}
 
+	if r.ContentLength != 0 {
+		targetReq.ContentLength = r.ContentLength
+	}
+	if r.GetBody != nil {
+		targetReq.GetBody = r.GetBody
+	}
 	httputil.CopyHeader(targetReq.Header, r.Header)
 
 	resp, err := p.transport.RoundTrip(targetReq)

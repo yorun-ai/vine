@@ -59,12 +59,11 @@ func (p *RpcProxy) forwardOutboundWithTransport(w http.ResponseWriter, r *http.R
 }
 
 func (p *RpcProxy) forwardOutboundRequestWithTransport(r *http.Request, targetURL string, transport http.RoundTripper) (*http.Response, []byte, ex.Error) {
-	req, err := http.NewRequestWithContext(r.Context(), r.Method, targetURL, r.Body)
-	if err != nil {
-		return nil, nil, ex.New(ex.Internal, "failed to create proxy request", ex.WithDetail(err.Error()))
+	req, exErr := newProxyRequest(r, targetURL)
+	if exErr != nil {
+		return nil, nil, exErr
 	}
 
-	req.Header = r.Header.Clone()
 	return p.forwardWithTransport(r.Context(), req, transport)
 }
 

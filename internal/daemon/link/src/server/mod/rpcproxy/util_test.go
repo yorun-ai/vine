@@ -121,6 +121,65 @@ func TestForwardWithTransportRejectsOversizedResponseAndClosesBody(t *testing.T)
 	}
 }
 
+func TestNewProxyRequestBuffersReplayableBody(t *testing.T) {
+	originalBody := &closeTrackingBody{Reader: strings.NewReader("payload")}
+	request, err := http.NewRequestWithContext(t.Context(), http.MethodPost, "http://link.local/demo.Service/Invoke", originalBody)
+	if err != nil {
+		t.Fatalf("http.NewRequestWithContext() error = %v", err)
+	}
+	request.ContentLength = -1
+	request.Header.Set("X-Proxy-Test", "value")
+
+	proxyRequest, exErr := newProxyRequest(request, "http://target.local/demo.Service/Invoke")
+	if exErr != nil {
+		t.Fatalf("newProxyRequest() error = %v", exErr)
+	}
+	if !originalBody.closed {
+		t.Fatal("original request body was not closed")
+	}
+	if got := proxyRequest.Header.Get("X-Proxy-Test"); got != "value" {
+		t.Fatalf("forwarded header = %q, want %q", got, "value")
+	}
+	if proxyRequest.ContentLength != int64(len("payload")) {
+		t.Fatalf("forwarded ContentLength = %d, want %d", proxyRequest.ContentLength, len("payload"))
+	}
+	if proxyRequest.GetBody == nil {
+		t.Fatal("expected replayable proxy request body")
+	}
+	body, err := io.ReadAll(proxyRequest.Body)
+	if err != nil {
+		t.Fatalf("ReadAll(proxy body) error = %v", err)
+	}
+	if string(body) != "payload" {
+		t.Fatalf("proxy body = %q, want %q", body, "payload")
+	}
+	replay, err := proxyRequest.GetBody()
+	if err != nil {
+		t.Fatalf("GetBody() error = %v", err)
+	}
+	defer replay.Close()
+	replayedBody, err := io.ReadAll(replay)
+	if err != nil {
+		t.Fatalf("ReadAll(replayed body) error = %v", err)
+	}
+	if string(replayedBody) != "payload" {
+		t.Fatalf("replayed body = %q, want %q", replayedBody, "payload")
+	}
+}
+
+func TestNewProxyRequestRejectsOversizedBody(t *testing.T) {
+	request, err := http.NewRequestWithContext(t.Context(), http.MethodPost, "http://link.local/demo.Service/Invoke", io.NopCloser(strings.NewReader("payload")))
+	if err != nil {
+		t.Fatalf("http.NewRequestWithContext() error = %v", err)
+	}
+	request.ContentLength = rpchttp.MaxRequestBodyBytes + 1
+
+	_, exErr := newProxyRequest(request, "http://target.local/demo.Service/Invoke")
+	if exErr == nil || exErr.Code() != ex.InvalidRequest {
+		t.Fatalf("newProxyRequest() error = %v, want %s", exErr, ex.InvalidRequest)
+	}
+}
+
 func TestMapGatewayResponseErrorMapsUnresponsiveCodes(t *testing.T) {
 	tests := []struct {
 		name string

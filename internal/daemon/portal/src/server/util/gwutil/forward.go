@@ -114,6 +114,12 @@ func forwardHTTPRequest(ctx context.Context, r *http.Request, endpoint string, t
 		return nil, err
 	}
 	request.Header = r.Header.Clone()
+	if r.ContentLength != 0 {
+		request.ContentLength = r.ContentLength
+	}
+	if r.GetBody != nil {
+		request.GetBody = r.GetBody
+	}
 
 	var response *http.Response
 	if transport == nil {

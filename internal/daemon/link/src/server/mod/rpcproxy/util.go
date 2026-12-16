@@ -1,6 +1,7 @@
 package rpcproxy
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"net/http"
@@ -21,6 +22,23 @@ func (p *RpcProxy) roundTripWithTransport(endpoint string, rpcRequest spec.Reque
 		return rpcinproc.RoundTrip(endpoint, rpcRequest)
 	}
 	return rpchttp.RoundTripWithTransport(endpoint, rpcRequest, transport)
+}
+
+func newProxyRequest(r *http.Request, targetURL string) (*http.Request, ex.Error) {
+	body, err := rpchttp.ReadRequestBody(r)
+	if r.Body != nil {
+		_ = r.Body.Close()
+	}
+	if err != nil {
+		return nil, ex.New(ex.InvalidRequest, "invalid proxy request body", ex.WithDetail(err.Error()))
+	}
+
+	request, err := http.NewRequestWithContext(r.Context(), r.Method, targetURL, bytes.NewReader(body))
+	if err != nil {
+		return nil, ex.New(ex.Internal, "failed to create proxy request", ex.WithDetail(err.Error()))
+	}
+	request.Header = r.Header.Clone()
+	return request, nil
 }
 
 func (p *RpcProxy) forward(reqCtx context.Context, req *http.Request) (*http.Response, []byte, ex.Error) {

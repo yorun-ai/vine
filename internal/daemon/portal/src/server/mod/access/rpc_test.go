@@ -79,9 +79,17 @@ func TestRpcOperationReadRequestBodyClosesAndResetsBody(t *testing.T) {
 	if !originalBody.closed {
 		t.Fatal("original request body was not closed")
 	}
+	assert.Equal(t, int64(len("request body")), request.ContentLength)
+	require.NotNil(t, request.GetBody)
 	body, err := io.ReadAll(request.Body)
 	require.NoError(t, err)
 	assert.Equal(t, "request body", string(body))
+	replay, err := request.GetBody()
+	require.NoError(t, err)
+	replayedBody, err := io.ReadAll(replay)
+	require.NoError(t, err)
+	require.NoError(t, replay.Close())
+	assert.Equal(t, "request body", string(replayedBody))
 }
 
 type requestCloseTrackingBody struct {

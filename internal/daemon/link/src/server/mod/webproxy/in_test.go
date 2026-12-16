@@ -1,6 +1,7 @@
 package webproxy
 
 import (
+	"bytes"
 	"context"
 	"io"
 	"net/http"
@@ -62,6 +63,60 @@ func TestHandleInForwardsToRegisteredWebEndpoint(t *testing.T) {
 	}
 	if string(body) != "ok" {
 		t.Fatalf("unexpected response body: %s", body)
+	}
+}
+
+func TestHandleInPreservesReplayableRequestBody(t *testing.T) {
+	localApp := mustWebProxyMetaApp(t, "demo.app", "11111111-1111-1111-1111-111111111111")
+	const body = "payload"
+	var gotReplayable bool
+	var gotContentLength int64
+	var replayedBody []byte
+	target := newH2CTestServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotReplayable = r.GetBody != nil
+		gotContentLength = r.ContentLength
+		if r.GetBody != nil {
+			replay, err := r.GetBody()
+			if err != nil {
+				t.Errorf("GetBody() error = %v", err)
+				return
+			}
+			replayedBody, err = io.ReadAll(replay)
+			_ = replay.Close()
+			if err != nil {
+				t.Errorf("ReadAll(replayed body) error = %v", err)
+				return
+			}
+		}
+		_, _ = w.Write([]byte("ok"))
+	}))
+
+	proxy := new(WebProxy{
+		Context:   context.Background(),
+		AppMinder: newTestAppMinder(),
+	})
+	proxy.DIInit()
+	proxy.transport = target.Transport
+	registerLocalWebApp(proxy, localApp, target.URL+testPathWebAccess, target.URL, []string{"admin@demo.app"})
+
+	request, err := http.NewRequestWithContext(t.Context(), http.MethodPost, "http://proxy.local/"+localApp.InstanceId()+"/admin@demo.app/ping", bytes.NewReader([]byte(body)))
+	if err != nil {
+		t.Fatalf("http.NewRequestWithContext() error = %v", err)
+	}
+	recorder := httptest.NewRecorder()
+	proxy.handleIn(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("unexpected status: %d body=%s", recorder.Code, recorder.Body.String())
+	}
+	if !gotReplayable {
+		t.Fatal("forwarded request is not replayable")
+	}
+	if gotContentLength != int64(len(body)) {
+		t.Fatalf("forwarded ContentLength = %d, want %d", gotContentLength, len(body))
+	}
+	if string(replayedBody) != body {
+		t.Fatalf("replayed body = %q, want %q", replayedBody, body)
 	}
 }
 

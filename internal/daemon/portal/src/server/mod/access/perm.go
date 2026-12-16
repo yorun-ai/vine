@@ -95,8 +95,12 @@ func (o *RpcOperation) readRequestBody() bool {
 	}
 
 	o.Request.Body = http.NoBody
+	o.Request.GetBody = nil
 	if len(body) > 0 {
 		o.Request.Body = io.NopCloser(bytes.NewReader(body))
+		o.Request.GetBody = func() (io.ReadCloser, error) {
+			return io.NopCloser(bytes.NewReader(body)), nil
+		}
 	}
 	o.Request.ContentLength = int64(len(body))
 	o.requestBody = body

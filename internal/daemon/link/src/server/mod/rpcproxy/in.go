@@ -114,11 +114,10 @@ func (p *RpcProxy) writeValidatedInboundResponse(w http.ResponseWriter, req *htt
 }
 
 func (p *RpcProxy) forwardInboundRequest(r *http.Request, targetURL string) (*http.Response, []byte, ex.Error) {
-	req, err := http.NewRequestWithContext(r.Context(), r.Method, targetURL, r.Body)
-	if err != nil {
-		return nil, nil, ex.New(ex.Internal, "failed to create proxy request", ex.WithDetail(err.Error()))
+	req, exErr := newProxyRequest(r, targetURL)
+	if exErr != nil {
+		return nil, nil, exErr
 	}
 
-	req.Header = r.Header.Clone()
 	return p.forward(r.Context(), req)
 }
