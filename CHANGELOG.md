@@ -8,6 +8,27 @@ are not part of the public compatibility commitment.
 
 ## [Unreleased]
 
+## [0.35.1] - 2026-12-25
+
+### Fixed
+
+- Compile the Vine binary for each container image's target architecture so
+  Linux AMD64 and ARM64 images run on the intended platform.
+
+### Security
+
+- Build release binaries and images with Go 1.27.5. Update Zstandard, Brotli,
+  `golang.org/x/net`, and MIME detection dependencies to address crashes and
+  excessive resource use when processing malformed input.
+- Update Hub Dashboard dependencies, including Vite, shadcn, and TanStack,
+  and rebuild the embedded assets.
+
+### Changed
+
+- Update NATS, Redis, miniredis, PostgreSQL, SQLite, and MCP SDK dependencies.
+  Regenerate the built-in descriptors with Skel v0.39.0.
+- Update stable Hub, Link, and Portal Kubernetes images to v0.35.1.
+
 ## [0.35.0] - 2026-11-22
 
 ### Changed
@@ -2039,7 +2060,8 @@ Initial public release.
 - Standalone, linked, and separated Hub, Link, Portal deployment modes
 - Skel-powered Go and TypeScript contracts
 
-[Unreleased]: https://github.com/yorun-ai/vine/compare/v0.35.0...HEAD
+[Unreleased]: https://github.com/yorun-ai/vine/compare/v0.35.1...HEAD
+[0.35.1]: https://github.com/yorun-ai/vine/compare/v0.35.0...v0.35.1
 [0.35.0]: https://github.com/yorun-ai/vine/compare/v0.34.0...v0.35.0
 [0.34.0]: https://github.com/yorun-ai/vine/compare/v0.33.0...v0.34.0
 [0.33.0]: https://github.com/yorun-ai/vine/compare/v0.32.6...v0.33.0
