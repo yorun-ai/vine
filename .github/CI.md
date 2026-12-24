@@ -82,7 +82,7 @@ in reusable workflows; changes to either
 select that check. The orchestration workflow and classification helpers still
 select all jobs to exercise their wiring and the complete gate.
 
-Tests use the latest Go `1.27.x`; container and release builds use Go `1.27.1`.
+Tests use the latest Go `1.27.x`; container and release builds use Go `1.27.5`.
 PR updates cancel older runs for the same PR.
 The image check builds Linux AMD64 without publishing. All three image targets and
 both Linux architectures are published only by the Release workflow.

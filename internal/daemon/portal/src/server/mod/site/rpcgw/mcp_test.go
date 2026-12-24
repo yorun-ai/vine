@@ -120,7 +120,7 @@ func TestMcpSDKClientDiscoveryAndPagination(t *testing.T) {
 	called, err := session.CallTool(t.Context(), &mcp.CallToolParams{Name: "demo.UserService.M000"})
 	require.NoError(t, err)
 	require.False(t, called.IsError, called.Content)
-	require.Nil(t, called.StructuredContent)
+	require.Equal(t, jsontext.Value("null"), called.StructuredContent)
 }
 
 func TestMcpSwitchScopeAndOrigin(t *testing.T) {
