@@ -4608,7 +4608,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 Includes bundled JavaScript dependencies and imported CSS/font packages.
 
 -------------------------------------------------------------------------------
-@babel/runtime@7.29.7 (MIT)
+@babel/runtime@8.1.8 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4634,7 +4634,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@base-ui/react@1.7.0 (MIT)
+@base-ui/react@1.10.0 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4659,7 +4659,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@base-ui/utils@0.3.2 (MIT)
+@base-ui/utils@0.6.0 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4684,7 +4684,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@codemirror/autocomplete@6.20.3 (MIT)
+@codemirror/autocomplete@6.20.4 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4709,7 +4709,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@codemirror/commands@6.10.4 (MIT)
+@codemirror/commands@6.11.2 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4784,7 +4784,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@codemirror/lang-yaml@6.1.3 (MIT)
+@codemirror/lang-yaml@6.1.4 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4809,7 +4809,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@codemirror/language@6.12.4 (MIT)
+@codemirror/language@6.13.1 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4834,7 +4834,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@codemirror/lint@6.9.7 (MIT)
+@codemirror/lint@6.9.8 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4884,7 +4884,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@codemirror/state@6.7.1 (MIT)
+@codemirror/state@6.7.6 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4934,7 +4934,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@codemirror/view@6.43.8 (MIT)
+@codemirror/view@6.44.4 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4959,7 +4959,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@floating-ui/core@1.8.0 (MIT)
+@floating-ui/core@1.8.1 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -4983,7 +4983,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@floating-ui/dom@1.8.0 (MIT)
+@floating-ui/dom@1.8.1 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5007,7 +5007,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@floating-ui/react-dom@2.1.9 (MIT)
+@floating-ui/react-dom@2.1.10 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5031,7 +5031,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@floating-ui/utils@0.2.12 (MIT)
+@floating-ui/utils@0.2.13 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5055,7 +5055,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@fontsource-variable/geist@5.3.0 (OFL-1.1)
+@fontsource-variable/geist@5.3.1 (OFL-1.1)
 -------------------------------------------------------------------------------
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 
@@ -5152,7 +5152,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -------------------------------------------------------------------------------
-@lezer/common@1.5.2 (MIT)
+@lezer/common@1.5.7 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5177,7 +5177,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@lezer/highlight@1.2.3 (MIT)
+@lezer/highlight@1.2.5 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5202,7 +5202,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@lezer/javascript@1.5.4 (MIT)
+@lezer/javascript@1.5.8 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5252,7 +5252,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@lezer/lr@1.4.10 (MIT)
+@lezer/lr@1.4.14 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5277,7 +5277,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@lezer/yaml@1.0.4 (MIT)
+@lezer/yaml@1.1.0 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5327,7 +5327,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-@tanstack/history@1.162.1 (MIT)
+@tanstack/history@1.162.5 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5352,7 +5352,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@tanstack/query-core@5.101.4 (MIT)
+@tanstack/query-core@5.108.9 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5377,7 +5377,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@tanstack/react-query@5.101.4 (MIT)
+@tanstack/react-query@5.108.9 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5402,7 +5402,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@tanstack/react-router@1.170.25 (MIT)
+@tanstack/react-router@1.172.0 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5427,7 +5427,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@tanstack/react-store@0.9.3 (MIT)
+@tanstack/react-store@0.11.4 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5452,7 +5452,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@tanstack/router-core@1.171.21 (MIT)
+@tanstack/router-core@1.173.0 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5477,7 +5477,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@tanstack/store@0.9.3 (MIT)
+@tanstack/store@0.11.3 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5502,7 +5502,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@uiw/codemirror-extensions-basic-setup@4.25.11 (MIT)
+@uiw/codemirror-extensions-basic-setup@4.25.15 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -5527,7 +5527,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-@uiw/react-codemirror@4.25.11 (MIT)
+@uiw/react-codemirror@4.25.15 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -6082,7 +6082,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-react-dom@19.2.8 (MIT)
+react-dom@19.3.1 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -6107,7 +6107,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-react@19.2.8 (MIT)
+react@19.3.1 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -6132,7 +6132,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-scheduler@0.27.0 (MIT)
+scheduler@0.28.0 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -6157,7 +6157,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-shadcn@4.16.2 (MIT)
+shadcn@4.24.1 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -6230,7 +6230,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-tailwind-merge@3.6.0 (MIT)
+tailwind-merge@3.7.3 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -6255,7 +6255,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-tailwindcss@4.3.3 (MIT)
+tailwindcss@4.3.5 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -6280,7 +6280,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-tw-animate-css@1.4.0 (MIT)
+tw-animate-css@1.5.0 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
@@ -6305,7 +6305,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-use-sync-external-store@1.6.0 (MIT)
+use-sync-external-store@1.7.0 (MIT)
 -------------------------------------------------------------------------------
 MIT License
 
