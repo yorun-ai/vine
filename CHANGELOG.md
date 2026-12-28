@@ -8,6 +8,21 @@ are not part of the public compatibility commitment.
 
 ## [Unreleased]
 
+## [0.35.2] - 2026-12-28
+
+### Fixed
+
+- Preserve the incoming `Host` through Portal and Link for Web requests,
+  including HTTP upgrades.
+- Have Portal set `X-Forwarded-Host` and `X-Forwarded-Proto` from the incoming
+  host and entry scheme, overriding values supplied by the client. Web
+  backends that route requests or construct URLs from these headers now see
+  the origin as Portal receives it.
+
+### Changed
+
+- Update stable Hub, Link, and Portal Kubernetes images to v0.35.2.
+
 ## [0.35.1] - 2026-12-25
 
 ### Fixed
@@ -2060,7 +2075,8 @@ Initial public release.
 - Standalone, linked, and separated Hub, Link, Portal deployment modes
 - Skel-powered Go and TypeScript contracts
 
-[Unreleased]: https://github.com/yorun-ai/vine/compare/v0.35.1...HEAD
+[Unreleased]: https://github.com/yorun-ai/vine/compare/v0.35.2...HEAD
+[0.35.2]: https://github.com/yorun-ai/vine/compare/v0.35.1...v0.35.2
 [0.35.1]: https://github.com/yorun-ai/vine/compare/v0.35.0...v0.35.1
 [0.35.0]: https://github.com/yorun-ai/vine/compare/v0.34.0...v0.35.0
 [0.34.0]: https://github.com/yorun-ai/vine/compare/v0.33.0...v0.34.0
