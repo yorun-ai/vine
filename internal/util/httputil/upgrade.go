@@ -29,8 +29,20 @@ func ForwardUpgrade(w http.ResponseWriter, r *http.Request, targetURL string, tr
 			request.Out.URL.Path = target.Path
 			request.Out.URL.RawPath = target.RawPath
 			request.Out.URL.RawQuery = target.RawQuery
-			request.Out.Host = target.Host
+			if request.In.Host != "" {
+				request.Out.Host = request.In.Host
+			} else {
+				request.Out.Host = target.Host
+			}
+			forwardedHost := request.In.Header.Get("X-Forwarded-Host")
+			forwardedProto := request.In.Header.Get("X-Forwarded-Proto")
 			request.SetXForwarded()
+			if forwardedHost != "" {
+				request.Out.Header.Set("X-Forwarded-Host", forwardedHost)
+			}
+			if forwardedProto != "" {
+				request.Out.Header.Set("X-Forwarded-Proto", forwardedProto)
+			}
 		},
 		Transport: NewUpgradeIdleTransport(transport, DefaultStreamIdleTimeout),
 		ErrorHandler: func(w http.ResponseWriter, request *http.Request, err error) {

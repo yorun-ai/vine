@@ -32,7 +32,7 @@ func (g *WebGateway) forward(ctx *spec.Context, request *http.Request, registrat
 		}
 		return
 	}
-	response, err := gwutil.ForwardRequestWithTransport(request, endpoint, transport)
+	response, err := gwutil.ForwardWebRequestWithTransport(request, endpoint, transport)
 	if err != nil {
 		statusCode := http.StatusServiceUnavailable
 		if errors.Is(err, io.ErrUnexpectedEOF) || errors.Is(err, io.EOF) {

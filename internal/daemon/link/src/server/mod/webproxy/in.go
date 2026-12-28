@@ -123,6 +123,9 @@ func (p *WebProxy) forwardInbound(w http.ResponseWriter, r *http.Request, target
 		http.Error(w, "proxy request failed", http.StatusServiceUnavailable)
 		return
 	}
+	if r.Host != "" {
+		targetReq.Host = r.Host
+	}
 
 	httputil.CopyHeader(targetReq.Header, r.Header)
 

@@ -30,6 +30,16 @@ func ForwardRequest(r *http.Request, endpoint string) (*http.Response, error) {
 }
 
 func ForwardRequestWithTransport(r *http.Request, endpoint string, transport http.RoundTripper) (*http.Response, error) {
+	return forwardRequestWithTransport(r, endpoint, transport, false)
+}
+
+// ForwardWebRequestWithTransport forwards a web gateway request while preserving
+// the incoming Host header for HTTP backends.
+func ForwardWebRequestWithTransport(r *http.Request, endpoint string, transport http.RoundTripper) (*http.Response, error) {
+	return forwardRequestWithTransport(r, endpoint, transport, true)
+}
+
+func forwardRequestWithTransport(r *http.Request, endpoint string, transport http.RoundTripper, preserveHost bool) (*http.Response, error) {
 	ctx, cancel := httputil.ContextWithForwardTimeout(r)
 
 	var response *http.Response
@@ -41,7 +51,7 @@ func ForwardRequestWithTransport(r *http.Request, endpoint string, transport htt
 	} else if webinproc.IsEndpoint(endpoint) {
 		response, err = forwardWebInprocRequest(ctx, r, endpoint)
 	} else {
-		response, err = forwardHTTPRequest(ctx, r, endpoint, transport)
+		response, err = forwardHTTPRequest(ctx, r, endpoint, transport, preserveHost)
 	}
 
 	if err != nil {
@@ -109,10 +119,13 @@ func forwardWebInprocRequest(ctx context.Context, r *http.Request, endpoint stri
 	return response, nil
 }
 
-func forwardHTTPRequest(ctx context.Context, r *http.Request, endpoint string, transport http.RoundTripper) (*http.Response, error) {
+func forwardHTTPRequest(ctx context.Context, r *http.Request, endpoint string, transport http.RoundTripper, preserveHost bool) (*http.Response, error) {
 	request, err := http.NewRequestWithContext(ctx, r.Method, endpoint+r.URL.RequestURI(), r.Body)
 	if err != nil {
 		return nil, err
+	}
+	if preserveHost && r.Host != "" {
+		request.Host = r.Host
 	}
 	request.Header = r.Header.Clone()
 
