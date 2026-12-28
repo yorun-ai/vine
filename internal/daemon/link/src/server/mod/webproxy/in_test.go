@@ -39,6 +39,12 @@ func TestHandleInForwardsToRegisteredWebEndpoint(t *testing.T) {
 		if r.URL.RawQuery != "a=1" {
 			t.Fatalf("unexpected query: %s", r.URL.RawQuery)
 		}
+		if r.Host != "shop.example.com" {
+			t.Fatalf("unexpected host: %s", r.Host)
+		}
+		if r.Header.Get("X-Forwarded-Host") != "shop.example.com" || r.Header.Get("X-Forwarded-Proto") != "https" {
+			t.Fatalf("unexpected forwarded headers: host=%q proto=%q", r.Header.Get("X-Forwarded-Host"), r.Header.Get("X-Forwarded-Proto"))
+		}
 		_, _ = w.Write([]byte("ok"))
 	}))
 
@@ -50,7 +56,9 @@ func TestHandleInForwardsToRegisteredWebEndpoint(t *testing.T) {
 	proxy.transport = target.Transport
 	registerLocalWebApp(proxy, localApp, target.URL+testPathWebAccess, target.URL, []string{"admin@demo.app"})
 
-	req := httptest.NewRequest(http.MethodGet, "/"+localApp.InstanceId().String()+"/admin@demo.app/ping?a=1", nil)
+	req := httptest.NewRequest(http.MethodGet, "http://shop.example.com/"+localApp.InstanceId().String()+"/admin@demo.app/ping?a=1", nil)
+	req.Header.Set("X-Forwarded-Host", "shop.example.com")
+	req.Header.Set("X-Forwarded-Proto", "https")
 	recorder := httptest.NewRecorder()
 
 	proxy.handleIn(recorder, req)

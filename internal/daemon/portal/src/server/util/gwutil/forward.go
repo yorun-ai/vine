@@ -114,6 +114,9 @@ func forwardHTTPRequest(ctx context.Context, r *http.Request, endpoint string, t
 	if err != nil {
 		return nil, err
 	}
+	if r.Host != "" {
+		request.Host = r.Host
+	}
 	request.Header = r.Header.Clone()
 
 	var response *http.Response

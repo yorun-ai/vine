@@ -8,6 +8,7 @@ import (
 
 	"go.yorun.ai/vine/internal/core/meta"
 	webspec "go.yorun.ai/vine/internal/core/web/spec"
+	"go.yorun.ai/vine/internal/daemon/portal/src/server/mod/site/spec"
 )
 
 func TestEnsureWebTraceCreatesMissingTraceHeaders(t *testing.T) {
@@ -131,5 +132,26 @@ func TestEnsureWebInitiatorRejectsInvalidInitiatorIP(t *testing.T) {
 	appInfo := meta.MustNewApp("vine.portal", "1.2.3", uuid.MustParse("123e4567-e89b-12d3-a456-426614174099"))
 	if _, err := ensureWebInitiator(request, appInfo, "bad-ip"); err == nil {
 		t.Fatal("expected invalid ip to be rejected")
+	}
+}
+
+func TestSetForwardedHeadersOverwritesClientValues(t *testing.T) {
+	request := httptest.NewRequest(http.MethodGet, "http://shop.example.com/hello", nil)
+	request.Header.Set("X-Forwarded-Host", "evil.example.com")
+	request.Header.Set("X-Forwarded-Proto", "http")
+
+	setForwardedHeaders(request, spec.EntryOrigin{Scheme: spec.SchemeHTTPS})
+	if got := request.Header.Get("X-Forwarded-Host"); got != "shop.example.com" {
+		t.Fatalf("X-Forwarded-Host = %q, want shop.example.com", got)
+	}
+	if got := request.Header.Get("X-Forwarded-Proto"); got != "https" {
+		t.Fatalf("X-Forwarded-Proto = %q, want https", got)
+	}
+
+	fallback := httptest.NewRequest(http.MethodGet, "http://shop.example.com/hello", nil)
+	fallback.Header.Set("X-Forwarded-Proto", "https")
+	setForwardedHeaders(fallback, spec.EntryOrigin{})
+	if got := fallback.Header.Get("X-Forwarded-Proto"); got != "http" {
+		t.Fatalf("fallback X-Forwarded-Proto = %q, want http", got)
 	}
 }

@@ -33,6 +33,7 @@ func (g *WebGateway) Serve(ctx *spec.Context) {
 
 	request := ctx.Request.Clone(ctx.Request.Context())
 	request.Header = ctx.Request.Header.Clone()
+	setForwardedHeaders(request, ctx.EntryOrigin)
 	var cancel context.CancelFunc
 	request, cancel, err := requestWithWebOptionsTimeout(request, g.context, timeout.Total(request.URL.Path))
 	if err != nil {
@@ -80,6 +81,17 @@ func (g *WebGateway) Serve(ctx *spec.Context) {
 	}
 
 	g.forward(ctx, request, registration, trace.Id())
+}
+
+func setForwardedHeaders(request *http.Request, entryOrigin spec.EntryOrigin) {
+	if request.Host != "" {
+		request.Header.Set("X-Forwarded-Host", request.Host)
+	}
+	if entryOrigin.Scheme != "" {
+		request.Header.Set("X-Forwarded-Proto", string(entryOrigin.Scheme))
+	} else if request.URL.Scheme != "" {
+		request.Header.Set("X-Forwarded-Proto", request.URL.Scheme)
+	}
 }
 
 func ensureWebTrace(request *http.Request) (meta.Trace, error) {

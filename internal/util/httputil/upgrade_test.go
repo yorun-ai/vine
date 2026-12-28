@@ -30,9 +30,15 @@ func TestForwardUpgrade(t *testing.T) {
 	log, _ := newTestProxyLogger(t, "daemon:link:webproxy")
 	var gotPath string
 	var gotQuery string
+	var gotHost string
+	var gotForwardedHost string
+	var gotForwardedProto string
 	target := httptest.NewTestServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotPath = r.URL.Path
 		gotQuery = r.URL.RawQuery
+		gotHost = r.Host
+		gotForwardedHost = r.Header.Get("X-Forwarded-Host")
+		gotForwardedProto = r.Header.Get("X-Forwarded-Proto")
 		hijacker := w.(http.Hijacker)
 		conn, rw, err := hijacker.Hijack()
 		if err != nil {
@@ -68,7 +74,7 @@ func TestForwardUpgrade(t *testing.T) {
 	}
 	defer conn.Close()
 
-	_, _ = fmt.Fprint(conn, "GET /client HTTP/1.1\r\nHost: demo.local\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n")
+	_, _ = fmt.Fprint(conn, "GET /client HTTP/1.1\r\nHost: demo.local\r\nX-Forwarded-Host: shop.example.com\r\nX-Forwarded-Proto: https\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n")
 	reader := bufio.NewReader(conn)
 	response, err := http.ReadResponse(reader, nil)
 	if err != nil {
@@ -91,6 +97,12 @@ func TestForwardUpgrade(t *testing.T) {
 	}
 	if gotQuery != "from=proxy" {
 		t.Fatalf("unexpected target query: %s", gotQuery)
+	}
+	if gotHost != "demo.local" {
+		t.Fatalf("unexpected target host: %s", gotHost)
+	}
+	if gotForwardedHost != "shop.example.com" || gotForwardedProto != "https" {
+		t.Fatalf("unexpected forwarded headers: host=%q proto=%q", gotForwardedHost, gotForwardedProto)
 	}
 }
 
