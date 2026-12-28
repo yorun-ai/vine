@@ -55,7 +55,7 @@ func TestForwardRequest(t *testing.T) {
 		if gotURL != "http://127.0.0.1:23001/rpc/proxy/in/instance-1/demo.Service/Get?debug=1" {
 			t.Fatalf("unexpected target url: %s", gotURL)
 		}
-		if gotHost != "demo.local" {
+		if gotHost != "127.0.0.1:23001" {
 			t.Fatalf("unexpected target host: %s", gotHost)
 		}
 		if gotForwardedHost != "demo.local" || gotForwardedProto != "https" {
@@ -72,6 +72,45 @@ func TestForwardRequest(t *testing.T) {
 		}
 		if !responseBody.closed {
 			t.Fatal("expected original response body to be closed")
+		}
+	})
+
+	t.Run("web http endpoint preserves host", func(t *testing.T) {
+		var gotURL string
+		var gotHost string
+		var gotForwardedHost string
+		var gotForwardedProto string
+		prevDo := do
+		do = func(req *http.Request) (*http.Response, error) {
+			gotURL = req.URL.String()
+			gotHost = req.Host
+			gotForwardedHost = req.Header.Get("X-Forwarded-Host")
+			gotForwardedProto = req.Header.Get("X-Forwarded-Proto")
+			return &http.Response{
+				StatusCode: http.StatusOK,
+				Body:       io.NopCloser(strings.NewReader("ok")),
+			}, nil
+		}
+		defer func() {
+			do = prevDo
+		}()
+
+		request := httptest.NewRequest(http.MethodGet, "http://demo.local/shop/index?a=1", nil)
+		request.Header.Set("X-Forwarded-Host", "demo.local")
+		request.Header.Set("X-Forwarded-Proto", "https")
+		response, err := ForwardWebRequestWithTransport(request, "http://127.0.0.1:23001/web/proxy/in/instance-1", nil)
+		if err != nil {
+			t.Fatalf("ForwardWebRequestWithTransport() error = %v", err)
+		}
+		_ = response.Body.Close()
+		if gotURL != "http://127.0.0.1:23001/web/proxy/in/instance-1/shop/index?a=1" {
+			t.Fatalf("unexpected target url: %s", gotURL)
+		}
+		if gotHost != "demo.local" {
+			t.Fatalf("unexpected target host: %s", gotHost)
+		}
+		if gotForwardedHost != "demo.local" || gotForwardedProto != "https" {
+			t.Fatalf("unexpected forwarded headers: host=%q proto=%q", gotForwardedHost, gotForwardedProto)
 		}
 	})
 
